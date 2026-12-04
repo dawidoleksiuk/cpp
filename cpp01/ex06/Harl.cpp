@@ -6,7 +6,7 @@
 /*   By: doleksiu <doleksiu@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/05/05 21:53:52 by doleksiu          #+#    #+#             */
-/*   Updated: 2026/07/05 10:46:29 by doleksiu         ###   ########.fr       */
+/*   Updated: 2026/12/04 21:35:42 by doleksiu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,29 +19,29 @@ typedef void(Harl::*t_func)(void);
 
 void	Harl::filter(std::string level)
 {
-	int levelIndex = -1;
-
+	Level index = INVALID;
 	std::string levels[4] = {"DEBUG", "INFO", "WARNING", "ERROR"};
 
 	for (int i = 0; i < 4; i++)
 	{
 		if (level == levels[i])
 		{
-			levelIndex = i;
+			index = static_cast<Level>(i);
 			break ;
 		}
 	}
-	switch (levelIndex) {
-		case 0:
+
+	switch (index) {
+		case DEBUG:
 			complain("DEBUG");
 			/* FALLTHRU */
-		case 1:
+		case INFO:
 			complain("INFO");
 			/* FALLTHRU */
-		case 2:
+		case WARNING:
 			complain("WARNING");
 			/* FALLTHRU */
-		case 3:
+		case ERROR:
 			complain("ERROR");
 			break ;
 		default:
