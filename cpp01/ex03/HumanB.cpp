@@ -6,7 +6,7 @@
 /*   By: doleksiu <doleksiu@student.42warsaw.pl>    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/04/30 18:08:39 by doleksiu          #+#    #+#             */
-/*   Updated: 2026/07/04 16:54:57 by doleksiu         ###   ########.fr       */
+/*   Updated: 2026/12/04 20:13:18 by doleksiu         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,9 +14,8 @@
 #include <iostream>
 
 
-HumanB::HumanB(std::string name)
+HumanB::HumanB(const std::string& name): _name(name)
 {
-	_name = name;
 	_weapon = NULL;
 }
 
